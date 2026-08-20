@@ -1,0 +1,40 @@
+---
+description: Criterios de evaluación, ponderación y red team evaluador para licitaciones
+globs: licitaciones/**/*
+alwaysApply: false
+---
+
+# Evaluación y puntaje
+
+Al trabajar en `licitaciones/**`, alinear entregables con **criterios de evaluación** de las bases.
+
+## Tabla obligatoria (incluir en matriz o anexo)
+
+| Criterio | Ponderación | Respuesta propuesta | Puntaje est. | Riesgo |
+|----------|-------------|---------------------|--------------|--------|
+| ... | % | Sección / evidencia | max / est | alto/med/bajo |
+
+Fuente: concepto `criterios-evaluacion.md` de la licitación activa.
+
+## Red team evaluador
+
+Antes de cerrar propuesta, simular comité:
+
+1. ¿Qué criterio no tiene evidencia explícita?
+2. ¿Dónde la respuesta es genérica y pierde puntos vs. competencia?
+3. ¿Hay requisito eliminatorio en riesgo?
+4. ¿Anexos obligatorios completos?
+
+Reportar gaps en `entregables/matriz-cumplimiento.md` con prioridad **alta**.
+
+## Chile — checklist administrativo (genérico)
+
+Marcar cumplimiento; no inventar normativa — citar base o marcar **supuesto**:
+
+- Plazos de presentación respetados
+- Anexos obligatorios según bases
+- Formato y límites (páginas, idioma, firma)
+- Garantías si aplican (monto, vigencia, UTM)
+- Documentación legal del oferente si la bases lo exige
+
+Patrón reutilizable: `memory-bank/knowledge/concepts/_shared/patron-licitacion-chile.md`

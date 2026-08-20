@@ -1,0 +1,25 @@
+# Datos del oferente — EN BLANCO (modo local).
+# Completar solo cuando el usuario entregue datos reales.
+# Ver oferente.example.yaml para estructura.
+
+empresa:
+  nombre: ""
+  razon_social: ""
+  rut: ""
+  domicilio: ""
+  email: ""
+  telefono: ""
+  web: ""
+
+representante:
+  nombre: ""
+  run: ""
+  cargo: ""
+
+banco:
+  cuenta: ""
+  tipo: ""
+  banco: ""
+
+experiencia:
+  contratos_sector_publico: 0

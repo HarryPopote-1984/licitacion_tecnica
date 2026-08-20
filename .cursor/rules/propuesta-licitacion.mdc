@@ -1,0 +1,61 @@
+---
+description: Workflow licitación-first — NUEVA LICITACION, ingest, matriz y propuesta técnica
+alwaysApply: true
+---
+
+# Propuesta de licitación — workflow
+
+Orden **obligatorio**: bases → matriz → plan → propuesta → checklist pre-envío.
+No redactar arquitectura ni propuesta técnica sin matriz de cumplimiento aprobada.
+
+## Licitación activa
+
+Leer `licitacion_activa` en `memory-bank/activeContext.md`. Todas las rutas usan `licitaciones/<slug>/`.
+
+## Comandos del workspace
+
+| Comando | Acción |
+|---------|--------|
+| `NUEVA LICITACION: <slug> <organismo>` | Copiar `licitaciones/_template/` → `licitaciones/<slug>/`; rellenar README; crear `memory-bank/knowledge/concepts/licitaciones/<slug>/`; actualizar `activeContext.md` |
+| `LICITACION ACTIVA: <slug>` | Cambiar foco; actualizar `activeContext.md` y enlaces de dominio |
+| `ingest: licitaciones/<slug>/raw/...` | Sintetizar fuente → conceptos en `knowledge/concepts/licitaciones/<slug>/`; ver `knowledge-wiki.mdc` |
+| `@analizar-bases` | Skill: extracción estructurada desde raw/ |
+| `@matriz-cumplimiento` | Skill: generar `entregables/matriz-cumplimiento.md` |
+| `@propuesta-tecnica` | Skill: borrador en `entregables/propuesta-tecnica.md` (checklist Gemini) |
+| `PLAN:` / `ACT` | Ver `plan-act.mdc` |
+
+## Flujo
+
+1. `NUEVA LICITACION` o `LICITACION ACTIVA`
+2. Copiar PDFs/DOCX a `licitaciones/<slug>/raw/`
+3. `ingest:` por cada fuente relevante
+4. `@analizar-bases`
+5. `@matriz-cumplimiento` → usuario revisa gaps
+6. `PLAN:` → usuario aprueba → `ACT` / `@propuesta-tecnica`
+7. Checklist pre-envío en `entregables/checklist-pre-envio.md`
+8. `update memory bank`
+
+## Anti-patrones
+
+- No mezclar entregables de distintos `<slug>`
+- No inventar requisitos no presentes en bases — marcar supuestos
+- No guardar secretos ni datos confidenciales del oferente en memory-bank
+
+## Modo local (obligatorio hasta indicación contraria)
+
+**Estado actual del workspace:** preparación **solo local**. El usuario no ha autorizado envío.
+
+| Prohibido | Permitido |
+|-----------|-----------|
+| Subir ofertas a Mercado Público | Borradores en `licitaciones/<slug>/entregables/` |
+| Usar APIs MP o automatización del portal | Export Word/PDF local (`scripts/export-anexos-word.py`) |
+| Inventar o rellenar datos del oferente | Dejar **en blanco** campos A.1, A.2, C, B tabla 4, firmas |
+| Sugerir “enviar ya” como paso siguiente | Recordar que faltan datos reales + autorización explícita |
+
+**Datos oferente:** `licitaciones/<slug>/oferente.yaml` — vacío hasta que el usuario los entregue. No usar datos ficticios.
+
+**Antes de cualquier envío** el usuario debe autorizar explícitamente (p. ej. “autorizado envío MP”).
+
+## Skills
+
+Invocar explícitamente: `.cursor/skills/analizar-bases`, `matriz-cumplimiento`, `propuesta-tecnica`.

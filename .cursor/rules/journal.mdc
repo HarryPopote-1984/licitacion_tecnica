@@ -1,0 +1,24 @@
+---
+description: Diario de inteligencia del proyecto — patrones y preferencias aprendidos
+alwaysApply: true
+---
+
+# Project Journal
+
+Living notes the agent discovers while working. Update when finding non-obvious patterns.
+
+## What to capture
+
+- Critical implementation paths and file locations
+- User workflow preferences
+- Naming and module conventions not obvious from code
+- Known pitfalls and workarounds
+- Tooling quirks (scripts, env, deploy)
+
+## Format
+
+Add dated bullet entries. Keep concise. Remove outdated entries when superseded.
+
+<!-- El agente añade entradas aquí conforme aprende del proyecto -->
+
+- **2026-08-20:** Modo local obligatorio — no MP, no datos oferente ficticios; regla en `propuesta-licitacion.mdc`.

@@ -1,0 +1,72 @@
+---
+description: Capa de dominio — ingest, query y lint en memory-bank/knowledge/
+globs: memory-bank/knowledge/**/*
+alwaysApply: false
+---
+
+# Knowledge Wiki (capa de dominio)
+
+Complementa la capa **operativa** del Memory Bank. Aquí vive el conocimiento que **compone** con el tiempo (patrón LLM Wiki + OKF-lite).
+
+## Las 3 estructuras (Emowe)
+
+| Estructura | Dónde | Uso |
+|------------|-------|-----|
+| **Árbol** | `memory-bank/*.md` fijos | Estado del proyecto |
+| **Conjunto** | `tags` en frontmatter | Agrupar sin jerarquía rígida |
+| **Grafo** | links `[texto](../concepts/x.md)` | Relaciones cruzadas entre conceptos |
+
+## Operaciones
+
+### Ingest
+
+Trigger: `ingest:` + ruta a fuente en `raw/` o URL.
+
+1. Leer la fuente (no modificar `raw/`).
+2. Discutir takeaways clave con el usuario si la fuente es ambigua.
+3. Crear o actualizar páginas en `knowledge/concepts/`.
+4. Enlazar conceptos relacionados (grafo).
+5. Actualizar `memory-bank/index.md` (tabla de dominio).
+6. Añadir entrada en `memory-bank/log.md`: `## [YYYY-MM-DD] ingest | <fuente>`.
+
+Un ingest puede tocar varios conceptos. Preferir una fuente a la vez.
+
+### Query
+
+Al responder preguntas de dominio:
+
+1. Leer `memory-bank/index.md` → localizar conceptos relevantes.
+2. Leer conceptos enlazados (seguir el grafo 1–2 niveles).
+3. Sintetizar con citas a rutas del wiki.
+4. Si la respuesta es valiosa y reutilizable, **archivarla** como concepto nuevo o sección en uno existente.
+
+### Lint
+
+Trigger: `lint memory bank` o `lint knowledge`.
+
+Revisar salud del bank:
+
+- [ ] Contradicciones entre conceptos o vs. `decisiones.md`
+- [ ] Conceptos con `status: stale` sin actualizar
+- [ ] Páginas huérfanas (sin inbound links desde `index.md` u otro concepto)
+- [ ] Menciones importantes sin página propia
+- [ ] `activeContext.md` desincronizado con `progress.md`
+- [ ] `index.md` desactualizado
+
+Reportar hallazgos y proponer fixes. Registrar en `log.md`: `## [YYYY-MM-DD] lint | <resumen>`.
+
+## Frontmatter mínimo (OKF-lite)
+
+```yaml
+---
+type: Concept          # required
+title: ...
+description: ...
+tags: []
+status: current        # current | stale | deprecated
+---
+```
+
+Opcional: `generated`, `sources`, `verified: { by: human:nombre, at: YYYY-MM-DD }`.
+
+Nunca guardar secretos en conceptos ni en frontmatter.

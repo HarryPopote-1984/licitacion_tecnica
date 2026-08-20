@@ -1,0 +1,37 @@
+---
+description: SDD — el schema es la única fuente de verdad para APIs
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Specification-Driven Development (SDD)
+
+## Golden rule
+
+Every new endpoint: define schema → validate with it → reflect in generated docs only. If it is not in the spec, it does not exist.
+
+## Variant A — Schema-first (Zod, recommended)
+
+1. Each `*.schema.ts` defines schemas with OpenAPI metadata (e.g. `zod-openapi`)
+2. OpenAPI doc is **generated** from schemas + registered routes — never hand-written
+3. Validation middleware uses the same schema
+
+```
+schema ──► validation middleware
+      └──► generated OpenAPI ──► Swagger
+```
+
+## Variant B — OpenAPI-first
+
+Write OpenAPI first → generate types/clients → implement against generated types.
+
+## Sync test (required)
+
+A test must assert every registered route appears in the generated OpenAPI document. Adapt route extraction to your framework (Express, Fastify, Hono).
+
+## Checklist per endpoint
+
+- [ ] Schema as source of truth
+- [ ] Route registered in main router
+- [ ] Visible in generated Swagger
+- [ ] Sync test passes

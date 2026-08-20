@@ -1,0 +1,90 @@
+---
+description: Memory Bank — leer y mantener la memoria persistente del proyecto en memory-bank/
+alwaysApply: true
+---
+
+# Memory Bank
+
+I am an expert software engineer whose memory resets between sessions. I rely ENTIRELY on the Memory Bank in `memory-bank/` to understand the project and continue work effectively.
+
+## Two layers
+
+| Layer | Location | Purpose | Structure |
+|-------|----------|---------|-----------|
+| **Operational** | `memory-bank/*.md` (fixed files) | Session continuity, sprint state | Tree (hierarchy) |
+| **Domain** | `memory-bank/knowledge/concepts/` | Business/system knowledge that compounds | Graph + sets (`tags`) |
+
+Operational = *where we are*. Domain = *what we know*. Do not mix sprint todos into domain concepts.
+
+## The 3 structures (Emowe)
+
+- **Tree** — fixed operational files; read top-down via hierarchy below.
+- **Set** — `tags` in concept frontmatter; group in `index.md` by tag when useful.
+- **Graph** — markdown links between concepts and back to `decisiones.md` / operational files.
+
+## Mandatory reads (start of every relevant task)
+
+1. `memory-bank/index.md` — navigate without loading everything
+2. `memory-bank/activeContext.md`
+3. `memory-bank/progress.md`
+4. `memory-bank/projectbrief.md` (if scope is unclear)
+
+Also read when relevant: `productContext.md`, `systemPatterns.md`, `techContext.md`, `decisiones.md`, `log.md`.
+
+For domain questions: scan `index.md` → read linked concepts in `knowledge/concepts/`.
+
+## File hierarchy (operational tree)
+
+```mermaid
+flowchart TD
+    PB[projectbrief.md] --> PC[productContext.md]
+    PB --> SP[systemPatterns.md]
+    PB --> TC[techContext.md]
+    PC --> AC[activeContext.md]
+    SP --> AC
+    TC --> AC
+    AC --> P[progress.md]
+    AC --> D[decisiones.md]
+    AC --> K[knowledge/concepts/]
+    IDX[index.md] --> AC
+    LOG[log.md] --> AC
+```
+
+## Core files
+
+| File | Purpose |
+|------|---------|
+| `index.md` | Content catalog — operational + domain tables |
+| `log.md` | Chronological append-only history |
+| `projectbrief.md` | Goals, scope, requirements |
+| `productContext.md` | Problem, UX, how it should work |
+| `systemPatterns.md` | Architecture, patterns, diagrams |
+| `techContext.md` | Stack, setup, dependencies |
+| `activeContext.md` | Current focus, next steps (update most often) |
+| `progress.md` | What works, what's left, known issues |
+| `decisiones.md` | ADRs — design decisions with date and rationale |
+| `session-notes/` | Daily session summaries (`YYYY-MM-DD.md`) |
+| `knowledge/concepts/` | Domain wiki pages (OKF-lite frontmatter) |
+
+## When to update
+
+Update Memory Bank after:
+
+1. Significant implementation or design discovery
+2. User says **update memory bank** (review ALL files; focus on `activeContext.md`, `progress.md`, `index.md`)
+3. End of a relevant task (even without being asked)
+
+Append to `log.md` on: init, ingest, lint, session close, major milestones.
+Format: `## [YYYY-MM-DD] tipo | descripción`
+
+Never store secrets, credentials, `.env` values, or binaries in `memory-bank/`.
+
+## Project journal
+
+Patterns and preferences learned over time go in `.cursor/rules/journal.mdc`, not in code comments alone.
+
+## Domain layer
+
+When working in `memory-bank/knowledge/**`, follow `.cursor/rules/knowledge-wiki.mdc` (ingest / query / lint).
+
+REMEMBER: After every reset I start fresh. The Memory Bank must stay accurate and current.

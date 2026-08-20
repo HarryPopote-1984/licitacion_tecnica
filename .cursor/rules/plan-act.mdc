@@ -1,0 +1,45 @@
+---
+description: Workflows PLAN, ACT, initialize, update, ingest y lint memory bank
+alwaysApply: true
+---
+
+# Plan / Act workflows
+
+## Commands
+
+| Trigger | Mode | Behavior |
+|---------|------|----------|
+| `initialize memory bank` | Setup | Create/fill `memory-bank/` files; scan repo; write `index.md`; append `log.md` init entry |
+| `update memory bank` | Maintenance | Review ALL memory-bank files; sync `index.md`; append `log.md` |
+| `ingest:` + path/URL | Domain | Process source → update `knowledge/concepts/`; see `knowledge-wiki.mdc` |
+| `lint memory bank` / `lint knowledge` | Health | Audit contradictions, orphans, stale status; see `knowledge-wiki.mdc` |
+| `PLAN:` or Planner Mode | Plan | Read Memory Bank → analyze → ask 4–6 clarifying questions → draft plan → wait for approval |
+| `ACT` | Act | User approved plan → implement → update Memory Bank → update journal if needed |
+| `NUEVA LICITACION: <slug> <org>` | Setup | Copy `licitaciones/_template/` → new slug; see `propuesta-licitacion.mdc` |
+| `LICITACION ACTIVA: <slug>` | Focus | Set active licitation in `activeContext.md`; load domain concepts |
+| `@analizar-bases` / `@matriz-cumplimiento` / `@propuesta-tecnica` | Skills | Explicit invocation; see `.cursor/skills/` and `propuesta-licitacion.mdc` |
+
+## Plan mode
+
+1. Read `index.md`, then Memory Bank files
+2. If incomplete, note gaps and propose filling them
+3. Analyze existing code for the requested change
+4. Ask **4–6 clarifying questions** before proposing a plan
+5. Present structured plan; **do not implement** until user approves (or says ACT)
+
+Prefer Cursor **Plan mode** when available instead of blocking file edits manually.
+
+## Act mode
+
+1. Re-read `activeContext.md` and `progress.md`
+2. Implement approved plan
+3. Run lint/tests if the project defines them
+4. Update `activeContext.md`, `progress.md`, `index.md`, and session note for today
+5. Append entry to `log.md`
+6. Add ADR to `decisiones.md` if a design decision was made
+7. Create/update domain concepts if the work revealed reusable knowledge
+8. Append learnings to `journal.mdc` if non-obvious
+
+## After each phase
+
+Report what was completed, what remains, and suggested next step.

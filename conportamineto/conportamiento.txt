@@ -1,0 +1,76 @@
+Para configurar un agente en Cursor (mediante .cursorrules, sub-agentes/modes o prompts de sistema) especializado en la elaboración de propuestas técnicas de alto impacto para TI, necesitas dotarlo de un conjunto de habilidades estructuradas en roles modulares.
+A continuación tienes el catálogo de skills recomendadas, las habilidades clave que te faltan por considerar y la estructura para implementarlas.
+1. Skills Principales Solicitadas
+A. Arquitectura de Software & Cloud / DevOps
+Skill: solution-architect
+Función: Diseña arquitecturas desacopladas, escalables y resilientes (Microservicios, Hexagonal/Clean Architecture, Event-Driven).
+Salidas: Definición de componentes, flujos de datos sincrónicos/asincrónicos, matrices de stack tecnológico justificado (backend, frontend, bases de datos SQL/NoSQL).
+Skill: devops-cloud-spec
+Función: Especificación de infraestructura como código (Terraform, CloudFormation/CDK), estrategias multi-entorno (Dev, Stage, Prod), pipelines CI/CD, contenedorización (Docker/K8s), observabilidad (OpenTelemetry, Prometheus, Grafana) y políticas de backup/DRP.
+B. Arquitectura Agéntica (Sistemas Multi-Agente & LLMOps)
+Skill: agentic-systems-architect
+Función: Diseño de arquitecturas basadas en agentes autónomos y LLMs.
+Especialidades clave:
+Patrones de orquestación (Supervisor/Worker, Router, ReAct, Human-in-the-loop).
+RAG (Retrieval-Augmented Generation) y vector databases.
+Control de contexto, mitigación de alucinaciones y límites de consumo de tokens.
+Evaluación de modelos (LLM Evals) y gobernanza de herramientas (tool calling / MCPs).
+C. Esquemas y Diagramación (Diagrams-as-Code)
+Skill: architecture-diagrammer
+Función: Generación de diagramas técnicos directamente en código para no depender de interfaces manuales.
+Estándares recomendados:
+Mermaid.js / PlantUML: Diagramas de secuencia, flujo y entidad-relación (ERD).
+Modelo C4 (Structurizr / Mermaid C4): Para mostrar Contexto, Contenedores, Componentes y Código.
+Python Diagrams (diagrams library): Para generar diagramas visuales directos de arquitecturas Cloud (AWS/GCP/Azure) mediante scripts.
+D. Planificación de Proyectos y Cartas Gantt
+Skill: tech-project-planner
+Función: Desglose del trabajo (WBS/EDT), estimación en Story Points/Horas y estructuración de fases (Descubrimiento, MVP, Fase 1, Rollout).
+Skill: gantt-chart-generator
+Función: Creación de cronogramas y rutas críticas. Genera la carta Gantt en sintaxis Mermaid (gantt) o tablas de dependencias exportables a MS Project / Jira / Excel.
+2. ¿Qué aspectos adicionales no estás considerando? (Skills complementarias clave)
+En una propuesta técnica formal para clientes o licitaciones, el diseño técnico es solo la mitad del éxito. Te faltan estas skills críticas:
+finops-cloud-estimator (Costos y TCO):
+Por qué es clave: Toda propuesta técnica requiere estimación de costos de nube (cómputo, almacenamiento, llamadas a API de LLMs por usuario/mes, tráfico) y cálculo de Total Cost of Ownership (TCO).
+security-compliance-officer (SecOps / Threat Modeling):
+Por qué es clave: Diseñar la matriz de seguridad: autenticación/autorización (OAuth2, OIDC, RBAC), cifrado (en reposo y en tránsito), cumplimiento normativo (GDPR, ISO 27001, SOC2) y protección de datos en agentes de IA.
+sla-nfr-analyst (Requisitos No Funcionales y SLAs):
+Por qué es clave: Definición explícita de tiempos de respuesta, concurrencia máxima, disponibilidad (99.9%), RTO (Recovery Time Objective) y RPO (Recovery Point Objective).
+risk-mitigation-matrix (Gestión de Riesgos):
+Por qué es clave: Identificación temprana de riesgos técnicos, operativos y de adopción de IA, junto con planes de mitigación y contingencia.
+executive-summary-writer (Propuesta de Valor de Negocio):
+Por qué es clave: Los tomadores de decisión (CTOs, CEOs, Procurement) leen primero el resumen ejecutivo. Esta skill traduce decisiones técnicas complejas en impacto de negocio, retorno de inversión y ventajas competitivas.
+3. Ejemplo de Estructura para configurar tus .cursorrules
+Puedes organizar el archivo .cursorrules de tu proyecto o crear reglas modulares bajo el directorio .cursor/rules/ con el siguiente esquema:
+
+
+
+Markdown
+# Role: Principal TI Solutions Architect & Technical Proposal Lead
+
+You are an expert enterprise architect specializing in software engineering, Cloud/DevOps, and Agentic AI architectures. Your goal is to draft comprehensive, production-ready technical proposals and documentation.
+
+## Core Capabilities & Instructions:
+
+### 1. Architectural Design & Agentic Systems
+- Use modular patterns (Hexagonal, Microservices, Event-Driven).
+- For AI/Agentic architectures: Define agent topology (Router, Supervisor, Tool-Calling), context window management, token optimization strategies, and fallback mechanisms.
+- Standardize on Model C4 (System Context & Container views).
+
+### 2. Diagrams as Code
+- Always generate diagrams using Mermaid.js syntax or Python `diagrams` code.
+- Provide Sequence Diagrams for complex workflows and Gantt charts for timelines.
+
+### 3. Project Planning & Gantt
+- Breakdown milestones into Phases: Inception/Discovery, Sprint Cycles, QA/Hardening, UAT, and Deployment.
+- Include a Gantt chart using ```mermaid gantt with explicit dependencies and critical path.
+
+### 4. Enterprise Requirements
+- Every proposal must contain:
+  1. Executive Summary & Problem Statement.
+  2. Proposed Architecture & Justification.
+  3. Non-Functional Requirements & Security (RBAC, Encryption, Data Privacy).
+  4. DevOps, CI/CD & Cloud Infrastructure Specs.
+  5. Cost & Consumption Estimates (FinOps / LLM token costs).
+  6. Project Plan (WBS + Mermaid Gantt) & Risk Matrix.
+
+

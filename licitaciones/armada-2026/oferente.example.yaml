@@ -1,0 +1,24 @@
+# Copiar a oferente.yaml y completar antes de exportar Word.
+# Nunca commitear datos sensibles si el repo es público.
+
+empresa:
+  nombre: "Nombre fantasía / contacto"
+  razon_social: "RAZÓN SOCIAL SpA"
+  rut: "76.XXX.XXX-X"
+  domicilio: "Calle N°, Comuna, Región"
+  email: "contacto@empresa.cl"
+  telefono: "+56 9 XXXX XXXX"
+  web: "https://www.empresa.cl"
+
+representante:
+  nombre: "Nombre Apellido"
+  run: "12.XXX.XXX-X"
+  cargo: "Representante Legal"
+
+banco:
+  cuenta: "XXXXXXXX"
+  tipo: "Cuenta Corriente"
+  banco: "Banco de Chile"
+
+experiencia:
+  contratos_sector_publico: 0  # mín. 5 para 100 pts evaluación

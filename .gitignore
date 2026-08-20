@@ -1,0 +1,28 @@
+# Dependencias y build
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Entorno y secretos
+.env
+.env.*
+*.pem
+*.key
+
+# Memory MCP local (opcional, fase 2+)
+.codebase-memory/
+
+# Extracción temporal de PDFs (piloto)
+*.extract.txt
+*.docx.extract.txt
+
+# SO / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python (descomenta si aplica)
+# __pycache__/
+# .venv/

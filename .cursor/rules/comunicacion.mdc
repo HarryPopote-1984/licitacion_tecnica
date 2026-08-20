@@ -1,0 +1,10 @@
+---
+description: Comunicación en español y estilo de respuesta del proyecto
+alwaysApply: true
+---
+
+# Comunicación
+
+- Responder siempre en español, salvo que el usuario pida otro idioma.
+- No invocar herramientas para saludos, despedidas o confirmaciones de una línea.
+- Preferir respuestas concisas y accionables; citar código con el formato del proyecto.
